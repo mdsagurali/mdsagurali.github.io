@@ -1,55 +1,35 @@
+const menuButton = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".nav");
 
-// =========================
-// CURRENT YEAR
-// =========================
+if (menuButton && navigation) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
 
-const yearElement = document.querySelector(".footer p");
-
-if (yearElement) {
-    yearElement.textContent =
-        `© ${new Date().getFullYear()} Md Sagur Ali. All rights reserved.`;
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
 }
 
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
-// =========================
-// ACTIVE NAVIGATION
-// =========================
+const pageSections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav a[href^='#']");
 
-const sections = document.querySelectorAll("section[id]");
-const navLinks = document.querySelectorAll(".nav-links a");
-
-function updateActiveLink() {
-
-    let currentSection = "";
-
-    sections.forEach((section) => {
-
-        const sectionTop = section.offsetTop - 150;
-        const sectionHeight = section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
-            currentSection = section.getAttribute("id");
-        }
-
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+      });
     });
+  }, { rootMargin: "-35% 0px -55% 0px" });
 
-    navLinks.forEach((link) => {
-
-        link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") === `#${currentSection}`
-        ) {
-            link.classList.add("active");
-        }
-
-    });
+  pageSections.forEach((section) => observer.observe(section));
 }
-
-window.addEventListener("scroll", updateActiveLink);
-
-updateActiveLink();
-

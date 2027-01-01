@@ -1,0 +1,15 @@
+MD SAGUR ALI PORTFOLIO REFRESH
+
+1. Extract index.html, style.css and script.js into your existing
+   ~/Desktop/mdsagurali.github.io folder and overwrite those three files.
+2. Keep your existing assets folder. The website expects:
+   assets/profile.jpg
+   assets/Md_Sagur_Ali_CV.pdf
+3. Preview:
+   cd ~/Desktop/mdsagurali.github.io
+   source .venv/bin/activate
+   python -m http.server 8000
+   Open http://localhost:8000
+4. This package does not publish to GitHub. Review the site locally first.
+
+Before publishing, verify the education result status and that your CV is current.
